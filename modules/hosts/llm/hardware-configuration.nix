@@ -64,6 +64,7 @@
   # Upstream patchelf was fixed in the past couple of days, waiting for
   # nixos-unstable to pull changes.
   # https://github.com/NixOS/nixpkgs/issues/576412
+  # 12/01/2026: Update - Bug for patchelf is fixed, nvidia-smi now works
   hardware.nvidia = {
     modesetting.enable = true;
     nvidiaSettings = true;
