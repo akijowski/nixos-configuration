@@ -7,6 +7,12 @@
   # --- OpenCode --- #
   programs.opencode = {
     enable = true;
+    cli = {
+      theme = {
+        name = "tokyonight";
+        mode = "system";
+      };
+    };
     settings = {
       autoshare = false;
       autoupdate = true;
@@ -45,9 +51,6 @@
           };
         };
       };
-    };
-    tui = {
-      theme = "tokyonight";
     };
   };
   # --- Herdr --- #

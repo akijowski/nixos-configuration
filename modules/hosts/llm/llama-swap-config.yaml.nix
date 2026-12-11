@@ -10,15 +10,15 @@
         ${pkgs.llama-cpp}/bin/llama-server
         --hf-repo unsloth/Qwen3.8-27B-GGUF
         --hf-file Qwen3.8-27B-UD-Q4_K_XL.gguf
+        # re-enable if sending images, otherwise save a bit of space
+        # --mmproj-url https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/resolve/main/mmproj-F16.gguf
         --port ''${PORT}
-        --n-gpu-layers 99
         --ctx-size 0
         --fit on
-        --fit-target 512
+        --fit-target 2048
         --fit-ctx 65536
+        # optimize for single user
         --parallel 1
-        --batch-size 2048
-        --ubatch-size 1024
         --flash-attn on
         --cache-type-k q8_0
         --cache-type-v q8_0
@@ -26,8 +26,7 @@
         --top-p 0.95
         --top-k 20
         --min-p 0
-        #--split-mode layer
-        --threads 2
+        # possibly not needed, but explicitly set template type
         --jinja
 
   # Another thinking coding model
