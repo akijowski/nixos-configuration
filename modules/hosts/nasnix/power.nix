@@ -55,4 +55,19 @@ in {
       RemainAfterExit = true;
     };
   };
+  # Make sure all SCSI disks are safely spun down
+  # By default when a disk is attached to an HBA this setting is disabled
+  # That means during a shutdown the disk is suddenly halted, causing excessive
+  # wear
+  # See: https://romaco.ca/blog/2017/08/06/how-to-spin-down-hard-disks-at-shutdown-on-lsi-hbas-on-linux/
+  systemd.services.scsi-power-down = {
+    description = "Configure SCSI disks to safely power down";
+    after = ["local-fs.target"];
+    wants = ["local-fs.target"];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "for i in /sys/class/scsi_disk/*/manage_system_start_stop; do echo 1 > $i; done;";
+      RemainAfterExit = true;
+    };
+  };
 }
