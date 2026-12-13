@@ -30,8 +30,8 @@
             "qwen3.8:27B-q4" = {
               name = "Qwen3.8 27B (local)";
               limit = {
-                context = 49152;
-                output = 16384;
+                context = 128000;
+                output = 32768;
               };
             };
             "gemma-4:26B-q4" = {

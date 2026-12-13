@@ -16,7 +16,8 @@
         --ctx-size 0
         --fit on
         --fit-target 2048
-        --fit-ctx 65536
+        #--fit-ctx 65536
+        --fit-ctx 128000
         # optimize for single user
         --parallel 1
         --flash-attn on
