@@ -40,6 +40,7 @@
       imports = [
         ./modules/flake-parts.nix
         ./modules/nixos.nix
+        inputs.git-hooks-nix.flakeModule
       ];
 
       perSystem = {
