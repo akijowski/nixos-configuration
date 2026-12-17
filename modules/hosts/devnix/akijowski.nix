@@ -11,6 +11,7 @@
 
   programs.zsh.envExtra = ''
     export OP_SERVICE_ACCOUNT_TOKEN=$(cat ${config.sops.secrets.onepass_svc_acct_nixos.path})
+    export GH_TOKEN=$(cat ${config.sops.secrets.gh_token.path})
   '';
 
   programs.vscode = {
@@ -21,7 +22,6 @@
     ];
   };
 
-  # Add Github CLI, obtain OAuth token with "gh auth login --web"
   programs.gh = {
     enable = true;
     settings = {
@@ -35,6 +35,7 @@
     defaultSopsFile = ../../../secrets/secrets.yaml;
     secrets = {
       onepass_svc_acct_nixos = {format = "yaml";};
+      gh_token = {format = "yaml";};
     };
   };
 
