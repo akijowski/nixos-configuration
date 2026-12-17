@@ -21,6 +21,14 @@
     ];
   };
 
+  # Add Github CLI, obtain OAuth token with "gh auth login --web"
+  programs.gh = {
+    enable = true;
+    settings = {
+      git_protocol = "ssh";
+    };
+  };
+
   sops = {
     age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
     age.generateKey = false;
