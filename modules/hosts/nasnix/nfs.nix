@@ -45,6 +45,13 @@
       "/mnt/tank0400/proxmox/storage-iso" = {
         "172.17.6.0/24" = ["rw" "all_squash" "anonuid=2000" "anongid=2000"];
       };
+
+      "/mnt/tank1600/autoripm/config" = {
+        "10.10.10.0/24" = ["rw" "all_squash" "anonuid=1400" "anongid=1400"];
+      };
+      "/mnt/tank1600/autoripm/media" = {
+        "10.10.10.0/24" = ["rw" "all_squash" "anonuid=1400" "anongid=1400"];
+      };
     };
   };
 }
